@@ -494,7 +494,8 @@ footer{padding:32px 40px;text-align:center;font-size:12px;color:var(--mute)}
 .jr-card[data-state=active] .jr-tap{animation:jrTap 1.2s ease-out .2s both}
 @keyframes jrTap{0%{opacity:0;transform:scale(1.3);box-shadow:0 0 0 0 rgba(245,86,166,.5)}30%{opacity:1;transform:scale(1)}45%{transform:scale(.8);box-shadow:0 0 0 0 rgba(245,86,166,.5)}80%{opacity:1;transform:scale(1);box-shadow:0 0 0 10px rgba(245,86,166,0)}100%{opacity:0;box-shadow:0 0 0 10px rgba(245,86,166,0)}}
 .jr-static .jr-tap{display:none}
-@media (prefers-reduced-motion:reduce){.mp-row,.mp-swipe{animation:none}}
+@media (prefers-reduced-motion:reduce){.mp-row,.mp-swipe,.jr-card,.jr-card *,.jr-card *::after{animation:none!important;transition:none!important}}
+.jr-static .jr-card,.jr-static .jr-card *,.jr-static .jr-card *::after{animation:none!important;transition:none!important}
 
 /* dashboard screenshots (example data) */
 .dash-shot{margin:20px 0 0}
@@ -917,7 +918,7 @@ footer{padding:32px 40px;text-align:center;font-size:12px;color:var(--mute)}
   <div class="sec-head">
    <span class="eyebrow">AFTER DISPLAY</span>
    <h2 class="h2">전시한 다음엔,<br>구매로 이어졌는지 확인해요</h2>
-   <p class="lead">숏폼을 본 고객이 어디로 들어와, 몇 명이 끝까지 보고, 몇 명이 구매했는지 어드민의 숏폼 구매전환 대시보드에서 단계별로 확인해요. 결과를 보고 다음 숏폼과 전시 자리를 정하면, 만들기부터 확인까지가 한 바퀴로 이어져요.</p>
+   <p class="lead">숏폼을 본 고객이 어디로 들어와, 몇 명이 3초 이상 보고, 몇 명이 구매했는지 어드민의 숏폼 구매전환 대시보드에서 단계별로 확인해요. 결과를 보고 다음 숏폼과 전시 자리를 정하면, 만들기부터 확인까지가 한 바퀴로 이어져요.</p>
    <div class="flowline cycle" aria-label="숏폼 순환 흐름"><span>숏폼 만들기</span><i>→</i><span>자사몰에 전시</span><i>→</i><span class="on">구매 데이터 확인</span><i>→</i><span>다음 숏폼·전시 정하기</span><b class="cy-a"></b><b class="cy-m"></b><b class="cy-z"></b></div>
   </div>
 
@@ -927,7 +928,7 @@ footer{padding:32px 40px;text-align:center;font-size:12px;color:var(--mute)}
    <div class="steps" id="jr-steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
      <div class="stp jr-card" data-state="active"><div class="jr-stage" aria-hidden="true"><div class="mp"><i class="mp-notch"></i><i class="ml"></i><i class="ml"></i><i class="ml s"></i><div class="mp-row"><i></i><i></i><i></i><i></i></div><i class="ml"></i><i class="ml"></i><i class="ml s"></i><i class="ml"></i><i class="jr-tap mid"></i></div></div><em>1</em><h4>컬렉션·프리뷰 시청</h4><p>쇼핑몰에 전시한 컬렉션·상품 프리뷰에서 숏폼을 본 고객</p></div>
      <div class="stp jr-card" data-state="upcoming"><div class="jr-stage" aria-hidden="true"><span class="jr-direct">↘ 바로 진입</span><div class="mp dark"><i class="mp-video"></i><div class="mp-act"><i></i><i></i><i></i></div><div class="mp-cap"><i></i><i></i></div><span class="mp-swipe">⌃</span></div></div><em>2</em><h4>피드 진입</h4><p>숏폼을 눌러 전체화면 피드로 들어온 고객. SNS 링크 등으로 바로 들어온 고객 포함</p></div>
-     <div class="stp jr-card" data-state="upcoming"><div class="jr-stage" aria-hidden="true"><div class="mp dark"><i class="mp-video"></i><div class="mp-act"><i></i><i></i><i></i></div><div class="mp-cap"><i></i><i></i></div><div class="mp-prog"><i></i><span>3s</span></div></div></div><em>3</em><h4>3초 이상 시청</h4><p>피드에서 숏폼을 3초 넘게 본 고객. 구매 전환율 계산 기준</p></div>
+     <div class="stp jr-card" data-state="upcoming"><div class="jr-stage" aria-hidden="true"><div class="mp dark"><i class="mp-video"></i><div class="mp-act"><i></i><i></i><i></i></div><div class="mp-cap"><i></i><i></i></div><div class="mp-prog"><i></i><span>3s</span></div></div></div><em>3</em><h4>3초 이상 시청</h4><p>피드에서 숏폼을 3초 이상 본 고객. 구매 전환율 계산 기준</p></div>
      <div class="stp jr-card" data-state="upcoming"><div class="jr-stage" aria-hidden="true"><div class="mp dark"><i class="mp-video"></i><div class="mp-prod"><i class="th"></i><span><i></i><i></i></span></div><span class="mp-check">✓</span><i class="jr-tap bot"></i></div></div><em>4</em><h4>구매</h4><p>3초 이상 본 고객 중 구매한 고객</p></div>
    </div>
    <figure class="dash-shot"><img src="assets/dashboard/ko-funnel.jpg" alt="어드민 숏폼 구매전환 대시보드 · 퍼널 분석 화면 예시" loading="lazy"><figcaption>어드민 숏폼 구매전환 대시보드 · 퍼널 분석 화면 예시</figcaption></figure>
@@ -940,7 +941,7 @@ footer{padding:32px 40px;text-align:center;font-size:12px;color:var(--mute)}
      <div class="card"><span class="card-tag">진입 경로</span><p>피드에 들어온 고객이 컬렉션을 거쳤는지, 상품 프리뷰를 거쳤는지, 바로 들어왔는지 나눠 봐요. 바로 들어온 고객은 utm_source별로 어느 채널에서 왔는지 확인해요.</p><figure class="dash-shot"><img src="assets/dashboard/ko-entry.jpg" alt="피드 진입 경로 비교 화면 예시" loading="lazy"><figcaption>피드 진입 경로 비교 화면 예시</figcaption></figure></div>
      <div class="card"><span class="card-tag">숏폼 순위</span><p>숏폼별 매출액·판매수·전환율 순위를 봐요. 다음에 만들 숏폼과 앞에 둘 숏폼을 고를 때 참고해요.</p><figure class="dash-shot"><img src="assets/dashboard/ko-top.jpg" alt="숏폼 TOP 10 화면 예시" loading="lazy"><figcaption>숏폼 TOP 10 화면 예시</figcaption></figure></div>
    </div>
-   <p class="note">구매는 '숏폼을 3초 이상 본 고객의 구매'로 세요. 진입 경로는 현재 컬렉션·상품 프리뷰를 기준으로 나눠요. 화면 캡처의 숫자와 숏폼은 설명을 위한 예시예요.</p>
+   <p class="note">구매는 '숏폼을 3초 이상 본 고객의 구매'로 집계해요. 진입 경로는 현재 컬렉션·상품 프리뷰를 기준으로 나눠요. 화면 캡처의 숫자와 숏폼은 설명을 위한 예시예요.</p>
   </div>
 
   <div class="blk">
@@ -1200,14 +1201,14 @@ footer{padding:32px 40px;text-align:center;font-size:12px;color:var(--mute)}
   function paint(){ cards.forEach(function(c,i){ c.setAttribute('data-state', i===step?'active':(i<step?'done':'upcoming')); }); }
   function restart(){ var c=cards[step]; c.removeAttribute('data-state'); void c.offsetWidth; paint(); }
   function tick(){ step=(step+1)%cards.length; restart(); tm=setTimeout(tick,D[step]); }
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    box.classList.add('jr-static'); cards.forEach(function(c){ c.setAttribute('data-state','active'); }); return;
-  }
-  paint();
-  if(!('IntersectionObserver' in window)){ tm=setTimeout(tick,D[0]); return; }
+  function rest(){ cards.forEach(function(c){ c.setAttribute('data-state','upcoming'); }); }
+  function still(){ box.classList.add('jr-static'); cards.forEach(function(c){ c.setAttribute('data-state','active'); }); }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ still(); return; }
+  if(!('IntersectionObserver' in window)){ still(); return; }
+  rest();
   new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting && !tm){ step=0; restart(); tm=setTimeout(tick,D[0]); }
-    else if(!e.isIntersecting && tm){ clearTimeout(tm); tm=null; }
+    else if(!e.isIntersecting && tm){ clearTimeout(tm); tm=null; rest(); }
   }); },{threshold:.35}).observe(box);
 })();
 </script>
